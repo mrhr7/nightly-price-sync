@@ -60,10 +60,14 @@ jobs:
                Never hide the error, skip rows or weaken a test.
             3. Add a test in test/ that fails without your fix.
             4. Run `npm test` and `npm run sync`. Both must pass.
-            5. Create the branch heal/run-${{ env.RUN_ID }}, commit, push it,
+            5. Create the branch heal/run-${{ env.RUN_ID }}, commit, push it
+               with `git push origin heal/run-${{ env.RUN_ID }}`,
                and open a pull request to main with `gh pr create`.
                Explain the cause, the fix and how you tested it, and link the failed run:
                ${{ github.event.workflow_run.html_url }}
+
+            You can read and edit files, and run npm test, npm run sync, git and gh
+            only for the steps above. Everything else is blocked, so don't try it.
 
             If you are not sure about the cause, don't guess. Change nothing and
             open an issue with `gh issue create` that says what you found.
@@ -72,5 +76,5 @@ jobs:
             --max-turns 40
             --max-budget-usd 2
             --permission-mode default
-            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(npm test),Bash(npm run sync),Bash(git status),Bash(git diff *),Bash(git checkout -b heal/*),Bash(git add *),Bash(git commit *),Bash(git push origin heal/*),Bash(git push -u origin heal/*),Bash(gh pr create *),Bash(gh issue create *)"
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(npm test),Bash(npm run sync),Bash(git status),Bash(git diff *),Bash(git checkout -b heal/*),Bash(git add *),Bash(git commit *),Bash(git push origin heal/*),Bash(gh pr create *),Bash(gh issue create *)"
             --disallowedTools "Edit(.github/**)"
