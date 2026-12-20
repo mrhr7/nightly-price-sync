@@ -1,0 +1,23 @@
+name: Nightly price sync
+
+on:
+  schedule:
+    - cron: "17 2 * * *"            # 02:17 every night
+      timezone: "Europe/Berlin"
+  workflow_dispatch:                # a button to run it by hand
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      FEED_URL: https://raw.githubusercontent.com/${{ github.repository }}/supplier-feed/prices.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Import the supplier's prices
+        run: npm run sync
