@@ -1,0 +1,13 @@
+name: Schedule probe (temporary)
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: date -u
