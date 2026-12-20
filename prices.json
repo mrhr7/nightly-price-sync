@@ -2,6 +2,6 @@
   { "sku": "MOU-0100", "name": "Wireless mouse", "price": "24.90" },
   { "sku": "KEY-0200", "name": "Mechanical keyboard", "price": "79.00" },
   { "sku": "MON-0300", "name": "27-inch monitor", "price": "289.00" },
-  { "sku": "LAP-1400", "name": "Laptop Pro 14", "price": "1299.00" },
-  { "sku": "SRV-0900", "name": "Rack server", "price": "4850.00" }
+  { "sku": "LAP-1400", "name": "Laptop Pro 14", "price": "1,299.00" },
+  { "sku": "SRV-0900", "name": "Rack server", "price": "4,850.00" }
 ]
