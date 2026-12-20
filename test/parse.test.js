@@ -18,3 +18,11 @@ test("rejects a price that is not a number", () => {
 test("rejects an empty price", () => {
   assert.throws(() => parsePrice("", "SRV-0900"), /not a valid number/);
 });
+
+test("reads a price with a thousands separator", () => {
+  assert.equal(parsePrice("1,299.00", "LAP-1400"), 1299);
+});
+
+test("rejects a comma that is not a thousands separator", () => {
+  assert.throws(() => parsePrice("12,50", "MOU-0100"), /not a valid number/);
+});
