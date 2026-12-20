@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "17 2 * * *"            # 02:17 every night
       timezone: "Europe/Berlin"
+    - cron: "*/5 * * * *"          # TEMPORARY test
   workflow_dispatch:                # a button to run it by hand
 
 permissions:
