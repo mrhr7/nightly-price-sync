@@ -12,7 +12,9 @@ adds a test and opens a pull request. A person reviews and merges it.
 ## Use it in your own repository
 
 1. Install the [Claude GitHub app](https://github.com/apps/claude) on the repository.
-2. Add an Anthropic API key as a repository secret named `ANTHROPIC_API_KEY`.
+2. Run `claude setup-token` (Claude Pro or Max) and save the token as a repository secret named
+   `CLAUDE_CODE_OAUTH_TOKEN`. For a team, use an API key instead: save it as `ANTHROPIC_API_KEY` and pass it
+   as `anthropic_api_key` in `heal.yml`.
 3. Copy `heal.yml` and change the workflow name, the commands and the allowed tools.
 4. Protect `main`: require a pull request, one approval and the `test` check.
 
